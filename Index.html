@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troc Local</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Troc Local</h1>
+        <input type="text" id="description" placeholder="Décris ton objet à échanger">
+        <input type="file" id="photo" accept="image/*">
+        <button onclick="findMatch()">Trouver un match</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function findMatch() {
+            const description = document.getElementById('description').value;
+            const photo = document.getElementById('photo').files[0];
+            if (!description) {
+                document.getElementById('result').innerText = "Renseigne une description !";
+                return;
+            }
+            document.getElementById('result').innerText = "Match trouvé : un vélo à 2 km ! (simulation)";
+        }
+    </script>
+</body>
+</html>
